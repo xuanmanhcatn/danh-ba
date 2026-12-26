@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="vi" class="js">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Danh Bạ Xã">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icons/icon-180.png">
+    <link rel="icon" href="icons/icon-192.png">
+    <title>Danh Bạ Tổ Chức Cấp Xã</title>
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/css/all.min.css" rel="stylesheet">
+    <style>
+        :root { 
+            --primary-color: #0284c7; 
+            --bg-light: #f8fafc; 
+            /* Hệ thống màu đại diện 4 Khối */
+            --color-dang: #dc2626;      /* Đỏ - Đảng */
+            --color-hdnd: #0284c7;      /* Xanh dương - HĐND */
+            --color-ubnd: #16a34a;      /* Xanh lá - UBND */
+            --color-congan: #881337;    /* Đỏ đô - Công An */
+        }
+
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Roboto, sans-serif; 
+            background-color: var(--bg-light); 
+            color: #1e293b; 
+            overflow-x: hidden; 
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 1. GLASSMORPHISM HEADER BANNER */
+        .header-banner { 
+            background-color: #3e5f408f;
+            background-image: radial-gradient(at 0% 0%, rgba(220, 38, 38, 0.25) 0, transparent 50%), radial-gradient(at 100% 0%, rgba(2, 132, 199, 0.25) 0, transparent 50%), url(headerbg-mobile.webp);
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-blend-mode: overlay;
+            color: #fff; 
+            padding: 3.5rem 0 4.5rem 0; 
+            position: relative; 
+            overflow: hidden;
+        }
+
+        .glass-header-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            display: inline-block;
+            width: 100%;
+            max-width: 780px;
+        }
+
+        .auth-widget { position: absolute; top: 16px; right: 16px; z-index: 10; }
+
+        /* 2. SEARCH & CONTROLS */
+        .search-container { 
+            background: #ffffff; 
+            border-radius: 20px; 
+            padding: 1.25rem; 
+            box-shadow: 0 12px 32px rgba(0,0,0,0.05); 
+            margin-top: -35px; 
+            margin-bottom: 2rem; 
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        /* 3. CARD ĐƠN VỊ HÀNH CHÍNH */
+        .card-locality { 
+            border: 1px solid #e2e8f0; 
+            border-radius: 20px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03); 
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); 
+            background: #ffffff; 
+            height: 100%; 
+            display: flex;
+            flex-direction: column;
+        }
+        .card-locality:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.08); }
+        
+        .info-pill { 
+            background-color: #f8fafc; 
+            border: 1px solid #e2e8f0; 
+            border-radius: 12px; 
+            padding: 8px 10px; 
+            text-align: center; 
+        }
+        .info-pill .value { font-weight: 700; color: #0f172a; font-size: 0.92rem; }
+        .info-pill .label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+        
+        /* 4. MÀU NỀN MỜ PHÂN BIỆT ĐẶC TRƯNG 4 KHỐI */
+        .block-section {
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-top: 0.85rem;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .block-dang { 
+            background-color: rgba(220, 38, 38, 0.04); 
+            border: 1px solid rgba(220, 38, 38, 0.14); 
+        }
+        .block-hdnd { 
+            background-color: rgba(2, 132, 199, 0.04); 
+            border: 1px solid rgba(2, 132, 199, 0.14); 
+        }
+        .block-ubnd { 
+            background-color: rgba(22, 163, 74, 0.04); 
+            border: 1px solid rgba(22, 163, 74, 0.14); 
+        }
+        .block-congan { 
+            background-color: rgba(136, 19, 55, 0.04); 
+            border: 1px solid rgba(136, 19, 55, 0.14); 
+        }
+
+        .text-dang { color: var(--color-dang) !important; }
+        .text-hdnd { color: var(--color-hdnd) !important; }
+        .text-ubnd { color: var(--color-ubnd) !important; }
+        .text-congan { color: var(--color-congan) !important; }
+
+        .badge-dang { background-color: rgba(220, 38, 38, 0.1); color: var(--color-dang); border: 1px solid rgba(220, 38, 38, 0.2); }
+        .badge-hdnd { background-color: rgba(2, 132, 199, 0.1); color: var(--color-hdnd); border: 1px solid rgba(2, 132, 199, 0.2); }
+        .badge-ubnd { background-color: rgba(22, 163, 74, 0.1); color: var(--color-ubnd); border: 1px solid rgba(22, 163, 74, 0.2); }
+        .badge-congan {color: var(--color-congan); }
+
+        .section-header { 
+            font-size: 0.82rem; 
+            font-weight: 800; 
+            text-transform: uppercase; 
+            letter-spacing: 0.5px; 
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        }
+		.khu-pho-item {
+			transition: all 0.2s ease-in-out;
+			border-color: #e2e8f0 !important;
+		}
+		.khu-pho-item:hover {
+			border-color: #cbd5e1 !important;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+		}
+        /* 5. AVATAR & TIÊU ĐỀ CHỨC DANH */
+        .avatar-icon-md {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .avatar-icon-sm {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .avatar-bg-dang { background-color: #fef2f2; }
+        .avatar-bg-hdnd { background-color: #f0f9ff; }
+        .avatar-bg-ubnd { background-color: #f0fdf4; }
+        .avatar-bg-congan { background-color: #fff1f2; }
+
+        .leader-card-chief {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 10px 12px;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .leader-role { font-size: 0.74rem; color: #64748b; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; }
+        .leader-name { font-size: 0.9rem; font-weight: 700; color: #0f172a; }
+        
+        /* 6. BUTTON NÚT GỌI ĐIỆN DẠNG BADGE */
+        .btn-phone-badge { 
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%); 
+            color: white !important; 
+            border-radius: 50px; 
+            padding: 4px 10px; 
+            font-size: 0.76rem; 
+            text-decoration: none; 
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(16, 185, 129, 0.2);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            min-height: 28px;
+            white-space: nowrap;
+        }
+        .btn-phone-badge:active, .btn-phone-badge:hover { 
+            transform: scale(1.03); 
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.35);
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        }
+
+        .select2-container--bootstrap-5 .select2-selection { min-height: 44px; font-size: 0.95rem; border-radius: 12px; }
+
+        /* 7. MODAL CHUYÊN NGHIỆP */
+        .pure-modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(8px);
+            z-index: 99999; display: none; align-items: center; justify-content: center;
+            padding: 12px; overflow-y: auto;
+        }
+        .pure-modal-overlay.active { display: flex; }
+        .pure-modal-box {
+            background: #ffffff; border-radius: 20px; width: 100%; max-width: 860px;
+            max-height: 92vh; display: flex; flex-direction: column;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3); overflow: hidden;
+            animation: modalSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes modalSlideIn {
+            from { opacity: 0; transform: translateY(-15px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .pure-modal-header {
+            padding: 1.1rem 1.5rem; background: #0f172a; color: #ffffff;
+            display: flex; justify-content: space-between; align-items: center;
+            flex-shrink: 0;
+        }
+        .pure-modal-form { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+        .pure-modal-body { padding: 1.25rem; overflow-y: auto; flex: 1 1 auto; background-color: #f8fafc; }
+        .pure-modal-footer {
+            padding: 1rem 1.5rem; border-top: 1px solid #e2e8f0; display: flex;
+            justify-content: flex-end; gap: 10px; background: #ffffff; flex-shrink: 0;
+        }
+        .form-section-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.02); }
+        .form-section-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+
+        .pagination-mobile .page-link {
+            min-width: 44px;
+            height: 44px;
+            padding: 0 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 12px !important;
+        }
+
+        /* MAP VIEWER */
+        .map-wrapper {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            background-color: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+        }
+        .map-img-preview {
+            width: 100%;
+            height: auto;
+            max-height: 260px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .map-wrapper:hover .map-img-preview { transform: scale(1.02); }
+        .map-badge-zoom {
+            position: absolute; bottom: 8px; right: 8px;
+            background: rgba(15, 23, 42, 0.8); color: #fff;
+            padding: 5px 12px; border-radius: 30px; font-size: 0.72rem;
+            backdrop-filter: blur(4px); pointer-events: none; font-weight: 500;
+        }
+
+        .lightbox-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: #000000; z-index: 999999; display: none;
+            flex-direction: column; overflow: hidden; touch-action: none;
+        }
+        .lightbox-overlay.active { display: flex; }
+        .lightbox-close-btn {
+            position: fixed; top: 16px; right: 16px; color: #ffffff;
+            font-size: 1.8rem; background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.2); z-index: 1000001;
+            cursor: pointer; width: 44px; height: 44px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .panzoom-viewport { width: 100vw; height: 100vh; display: flex; justify-content: center; align-items: center; }
+        .panzoom-element img { width: 100%; height: 100%; object-fit: contain; }
+
+        @media (max-width: 767.98px) {
+            .container { padding-left: 10px !important; padding-right: 10px !important; }
+            .header-banner { padding: 2rem 0 3rem 0; }
+            .glass-header-card { padding: 1rem; }
+            .header-banner h1 { font-size: 1.15rem !important; }
+            .search-container { padding: 0.85rem; margin-top: -20px; border-radius: 16px; }
+            
+            .card-locality { padding: 0.85rem !important; border-radius: 16px; }
+            .block-section { padding: 10px; border-radius: 12px; margin-top: 0.65rem; }
+            .leader-card-chief { padding: 8px 10px; }
+            
+            .pure-modal-box { max-height: 95vh; border-radius: 16px; }
+            .pure-modal-footer { flex-direction: column-reverse; gap: 8px; }
+            .pure-modal-footer button { width: 100%; margin: 0 !important; }
+            
+            .btn-phone-badge { padding: 5px 12px; font-size: 0.78rem; min-height: 30px; }
+        }
+    </style>
+    <link href="assets/css/responsive.css" rel="stylesheet">
+    <link href="assets/css/app.css" rel="stylesheet">
+</head>
+<body>
+    <div class="status-strip"></div>
+    <header class="header-banner text-center">
+        <div class="auth-widget" id="authWidget"></div>
+        <div class="container px-3">
+            <div class="glass-header-card">
+                <div class="d-inline-flex align-items-center justify-content-center bg-danger text-white rounded-circle mb-2" style="width: 45px; height: 45px;"><i class="fa-solid fa-landmark fs-5"></i></div>
+                <h1 class="fw-extrabold fs-4 mb-1 text-white text-uppercase tracking-wide">DANH BẠ CƠ CẤU TỔ CHỨC CẤP XÃ</h1>
+                <p class="mb-0 opacity-80 small text-light">Mô hình Chính quyền 2 cấp - Lưu hành nội bộ</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mb-5 px-3">
+        <div id="notice"></div>
+        <div class="search-container" id="searchBox">
+            <form id="searchForm" class="row g-2">
+                <div class="col-12 col-md-5"><select id="localitySelect" class="form-select rounded-3" aria-label="Chọn Xã / Phường"></select></div>
+                <div class="col-12 col-md-4">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0 rounded-start-3"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+                        <input type="search" enterkeyhint="search" id="keyword" class="form-control border-start-0 rounded-end-3" placeholder="Nhập tên cán bộ cần tìm..." autocomplete="off" autocorrect="off">
+                    </div>
+                </div>
+                <div class="col-6 col-md-1.5"><button type="submit" class="btn btn-primary w-100 h-100 py-2 fw-bold rounded-3"><i class="fa-solid fa-magnifying-glass me-1"></i> Tìm</button></div>
+                <div class="col-6 col-md-1.5"><button type="button" id="btnReset" class="btn btn-outline-secondary w-100 h-100 py-2 fw-bold rounded-3"><i class="fa-solid fa-rotate-right me-1"></i> Làm mới</button></div>
+                <div class="col-12 mt-3 pt-2 border-top text-end" id="addWrap" hidden>
+                    <button type="button" class="btn btn-success fw-bold px-4 py-2 w-100 w-md-auto rounded-3" onclick="openCreateModal()"><i class="fa-solid fa-plus me-1"></i> Thêm mới đơn vị hành chính</button>
+                </div>
+            </form>
+        </div>
+        <div class="row g-3 g-md-4 mb-4" id="list"></div>
+        <nav aria-label="Phân trang" class="mt-4"><ul class="pagination pagination-mobile justify-content-center flex-wrap gap-1 border-0" id="pager"></ul></nav>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        Bản quyền Xuân Mạnh. Phone: <span class="phones"><a href="tel:0784240785">0784.240785</a> - <a href="tel:0993702703">0993.702.703</a></span>
+    </footer>
+
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Lên đầu trang"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <!-- LIGHTBOX XEM BẢN ĐỒ -->
+    <div class="lightbox-overlay" id="lightboxModal">
+        <button class="lightbox-close-btn" onclick="closeLightbox()" title="Đóng" aria-label="Đóng">&times;</button>
+        <div class="lightbox-tools">
+            <button type="button" id="mapZoomOut" aria-label="Thu nhỏ"><i class="fa-solid fa-minus"></i></button>
+            <button type="button" id="mapZoomReset" aria-label="Vừa màn hình"><i class="fa-solid fa-expand"></i></button>
+            <button type="button" id="mapZoomIn" aria-label="Phóng to"><i class="fa-solid fa-plus"></i></button>
+        </div>
+        <div class="panzoom-viewport" id="panzoomViewport">
+            <div class="panzoom-element" id="panzoomElement">
+                <img src="" id="lightboxImage" alt="Bản đồ chi tiết">
+            </div>
+        </div>
+    </div>
+
+    <div class="pure-modal-overlay" id="pureModal">
+        <div class="pure-modal-box">
+            <form id="editForm" class="pure-modal-form">
+                <input type="hidden" name="action" id="formAction" value="create">
+                <input type="hidden" name="id" id="formId" value="">
+                
+                <div class="pure-modal-header">
+                    <h5 class="fw-bold mb-0 fs-6 fs-md-5" id="modalTitle"><i class="fa-solid fa-pen-to-square me-2"></i>Thêm Đơn Vị</h5>
+                    <button type="button" class="btn-close btn-close-white" aria-label="Đóng" onclick="closeModal()"></button>
+                </div>
+                
+                <div class="pure-modal-body">
+                    <div class="form-section-card">
+                        <div class="form-section-title text-primary"><i class="fa-solid fa-circle-info"></i> 1. Thông tin chung đơn vị</div>
+                        <div class="row g-2 g-md-3">
+                            <div class="col-md-8">
+                                <label class="form-label small fw-bold">Tên Xã / Phường (*)</label>
+                                <input type="text" name="name" id="field_name" class="form-control form-control-sm" required placeholder="Ví dụ: Châu Thành">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-bold">Loại hình (*)</label>
+                                <select name="type" id="field_type" class="form-select form-select-sm" required>
+                                    <option value="Xã">Xã</option>
+                                    <option value="Phường">Phường</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Diện tích</label>
+                                <input type="text" name="area" id="field_area" class="form-control form-control-sm" placeholder="Ví dụ: 12.5 km²">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Dân số</label>
+                                <input type="text" name="population" id="field_population" class="form-control form-control-sm" placeholder="Ví dụ: 10,000 người">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-bold">Địa chỉ Trụ sở</label>
+                                <input type="text" name="address" id="field_address" class="form-control form-control-sm" placeholder="Số nhà, đường...">
+                            </div>
+                            <div class="col-12 mt-2">
+                                <label class="form-label small fw-bold text-dark"><i class="fa-solid fa-image me-1"></i> Ảnh Bản đồ Địa giới Hành chính (URL)</label>
+                                <input type="url" name="map_image" id="field_map_image" class="form-control form-control-sm" placeholder="https://example.com/bando.jpg">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section-card">
+                        <div class="form-section-title text-secondary"><i class="fa-solid fa-map-location-dot"></i> 2. Danh sách Khu phố / Ấp và Thống kê số hộ</div>
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <label class="form-label small fw-bold mb-0">Thêm / Xóa Khu phố/Ấp</label>
+                                <button type="button" class="btn btn-xs btn-outline-secondary fw-bold px-2 py-1" style="font-size: 0.75rem;" onclick="addKhuPhoApRow()">
+                                    <i class="fa-solid fa-plus me-1"></i> Thêm Khu phố/Ấp
+                                </button>
+                            </div>
+                            <div id="khu_pho_ap_container"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-section-card">
+                        <div class="form-section-title text-dang"><i class="fa-solid fa-flag"></i> 3. Khối Đảng ủy</div>
+                        <div class="row g-2 g-md-3 mb-2">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Họ tên Bí thư</label>
+                                <input type="text" name="bi_thu" id="field_bi_thu" class="form-control form-control-sm" placeholder="Họ tên...">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Số điện thoại Bí thư</label>
+                                <input type="tel" name="sdt_bi_thu" id="field_sdt_bi_thu" class="form-control form-control-sm" placeholder="Số điện thoại...">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <label class="form-label small fw-bold mb-0">Danh sách Phó Bí thư</label>
+                                <button type="button" class="btn btn-xs btn-outline-danger fw-bold px-2 py-1" style="font-size: 0.75rem;" onclick="addDeputyRow('pho_bi_thu_container', 'pho_bi_thu_name', 'pho_bi_thu_phone')">
+                                    <i class="fa-solid fa-plus me-1"></i> Thêm Phó
+                                </button>
+                            </div>
+                            <div id="pho_bi_thu_container"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-section-card">
+                        <div class="form-section-title text-hdnd"><i class="fa-solid fa-building-columns"></i> 4. Khối HĐND</div>
+                        <div class="row g-2 g-md-3 mb-2">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Họ tên Chủ tịch HĐND</label>
+                                <input type="text" name="chu_tich_hdnd" id="field_chu_tich_hdnd" class="form-control form-control-sm" placeholder="Họ tên...">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Số điện thoại Chủ tịch HĐND</label>
+                                <input type="tel" name="sdt_chu_tich_hdnd" id="field_sdt_chu_tich_hdnd" class="form-control form-control-sm" placeholder="Số điện thoại...">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <label class="form-label small fw-bold mb-0">Danh sách Phó Chủ tịch HĐND</label>
+                                <button type="button" class="btn btn-xs btn-outline-info fw-bold px-2 py-1" style="font-size: 0.75rem;" onclick="addDeputyRow('pho_chu_tich_hdnd_container', 'pho_chu_tich_hdnd_name', 'pho_chu_tich_hdnd_phone')">
+                                    <i class="fa-solid fa-plus me-1"></i> Thêm Phó
+                                </button>
+                            </div>
+                            <div id="pho_chu_tich_hdnd_container"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-section-card">
+                        <div class="form-section-title text-ubnd"><i class="fa-solid fa-landmark"></i> 5. Khối UBND</div>
+                        <div class="row g-2 g-md-3 mb-2">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Họ tên Chủ tịch UBND</label>
+                                <input type="text" name="chu_tich" id="field_chu_tich" class="form-control form-control-sm" placeholder="Họ tên...">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Số điện thoại Chủ tịch UBND</label>
+                                <input type="tel" name="sdt_chu_tich" id="field_sdt_chu_tich" class="form-control form-control-sm" placeholder="Số điện thoại...">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <label class="form-label small fw-bold mb-0">Danh sách Phó Chủ tịch UBND</label>
+                                <button type="button" class="btn btn-xs btn-outline-success fw-bold px-2 py-1" style="font-size: 0.75rem;" onclick="addDeputyRow('pho_chu_tich_container', 'pho_chu_tich_name', 'pho_chu_tich_phone')">
+                                    <i class="fa-solid fa-plus me-1"></i> Thêm Phó
+                                </button>
+                            </div>
+                            <div id="pho_chu_tich_container"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-section-card">
+                        <div class="form-section-title text-congan"><i class="fa-solid fa-shield-halved"></i> 6. Ban Chỉ Huy & Tổ Công An</div>
+                        <div class="row g-2 g-md-3 mb-2">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Họ tên Trưởng Công an</label>
+                                <input type="text" name="truong_cong_an" id="field_truong_cong_an" class="form-control form-control-sm" placeholder="Họ tên...">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Số điện thoại Trưởng Công an</label>
+                                <input type="tel" name="sdt_truong_cong_an" id="field_sdt_truong_cong_an" class="form-control form-control-sm" placeholder="Số điện thoại...">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <label class="form-label small fw-bold mb-0">Danh sách Phó Trưởng Công an</label>
+                                <button type="button" class="btn btn-xs btn-outline-danger fw-bold px-2 py-1" style="font-size: 0.75rem;" onclick="addDeputyRow('pho_cong_an_container', 'pho_cong_an_name', 'pho_cong_an_phone')">
+                                    <i class="fa-solid fa-plus me-1"></i> Thêm Phó
+                                </button>
+                            </div>
+                            <div id="pho_cong_an_container"></div>
+                        </div>
+                        <div class="border-top pt-2">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <label class="form-label small fw-bold mb-0 text-congan"><i class="fa-solid fa-user-group me-1"></i> DS Tổ công tác</label>
+                                <button type="button" class="btn btn-xs btn-outline-danger fw-bold px-2 py-1" style="font-size: 0.75rem;" onclick="addDeputyRow('to_cong_an_container', 'to_cong_an_name', 'quan_so_to_val', 'Tên Tổ công tác', 'Quân số')">
+                                    <i class="fa-solid fa-plus me-1"></i> Thêm Tổ CT
+                                </button>
+                            </div>
+                            <div id="to_cong_an_container"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pure-modal-footer">
+                    <button type="button" class="btn btn-secondary px-4 fw-bold btn-sm rounded-pill" onclick="closeModal()">
+                        <i class="fa-solid fa-xmark me-1"></i> Hủy
+                    </button>
+                    <button type="submit" class="btn btn-primary px-4 fw-bold btn-sm rounded-pill">
+                        <i class="fa-solid fa-floppy-disk me-1"></i> Lưu thông tin
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- HỘP THOẠI NHỎ: đăng nhập, dữ liệu, xác nhận -->
+    <div class="dlg-overlay" id="dlg" role="dialog" aria-modal="true"><div class="dlg-box" id="dlgBox"></div></div>
+    <div class="toast-msg" id="toast" role="status"></div>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+
+    <script src="assets/js/panzoom.min.js"></script>
+    <script src="assets/js/crypto.js"></script>
+    <script src="assets/js/form.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
