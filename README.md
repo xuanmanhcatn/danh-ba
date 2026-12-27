@@ -1,2 +1,0 @@
-# danh-ba
-Danh bạ
