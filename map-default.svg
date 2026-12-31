@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="-apple-system,Helvetica,Arial,sans-serif" text-anchor="middle">
-<rect width="800" height="450" fill="#e8eef4"/>
-<g fill="none" stroke="#c6d3df" stroke-width="3"><path d="M0 120 180 60 330 140 520 50 800 130M0 330 200 270 390 360 600 290 800 350M180 60 200 270 140 450M330 140 390 360 360 450M520 50 600 290 640 450"/></g>
-<path d="M0 225C160 170 260 280 420 215S680 170 800 235" fill="none" stroke="#a9cbe6" stroke-width="16"/>
-<path d="M400 105a52 52 0 0 1 52 52c0 38-52 88-52 88s-52-50-52-88a52 52 0 0 1 52-52z" fill="#dc2626"/><circle cx="400" cy="157" r="20" fill="#fff"/>
-<rect x="150" y="285" width="500" height="96" rx="16" fill="#fff"/>
-<text x="400" y="326" font-size="27" font-weight="700" fill="#0f172a">Chưa tải được bản đồ</text>
-<text x="400" y="360" font-size="21" fill="#475569">Bản đồ sẽ hiển thị khi có Internet</text>
-</svg>
